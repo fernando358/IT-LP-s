@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Strategy Tech Services</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    >
+    <style>
+      /* =========================================
+         STS HELPDESK MASTER CSS
+         ========================================= */
+      #sts-body-stack * {
+        box-sizing: border-box;
+      }
+
+      #sts-body-stack {
+        width: 100vw;
+        position: relative;
+        left: 50%;
+        right: 50%;
+        margin-left: -50vw;
+        margin-right: -50vw;
+        overflow: hidden;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        color: #0b1220;
+      }
+
+      /* --- UTILS --- */
+      #sts-body-stack .wrap {
+        padding: 50px 20px;
+        width: 100%;
+      }
+      #sts-body-stack .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      #sts-body-stack .grid-2col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: start;
+      }
+      #sts-body-stack .center-text {
+        text-align: center;
+      }
+      #sts-body-stack .mt-small {
+        margin-top: 30px;
+      }
+
+      /* Typography */
+      #sts-body-stack .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        background: rgba(11, 18, 32, 0.05);
+        color: #0b1220;
+        margin-bottom: 20px;
+      }
+      #sts-body-stack .eyebrow.dark-mode {
+        background: rgba(255, 255, 255, 0.1);
+        color: #38b6ff;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      #sts-body-stack .h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        font-weight: 900;
+        line-height: 1.1;
+        margin: 0 0 20px 0;
+      }
+      #sts-body-stack .h2.text-white {
+        color: #ffffff;
+      }
+      #sts-body-stack .subhead {
+        font-size: 17px;
+        line-height: 1.6;
+        color: #555;
+        max-width: 750px;
+        margin: 0 0 30px 0;
+      }
+      #sts-body-stack .center-text .subhead {
+        margin: 0 auto 30px auto;
+      }
+      #sts-body-stack .subhead.text-white-70 {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* Buttons */
+      #sts-body-stack .cta-row {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      #sts-body-stack .center-row {
+        justify-content: center;
+      }
+      #sts-body-stack .btn {
+        padding: 14px 28px;
+        border-radius: 8px;
+        font-weight: 800;
+        font-size: 15px;
+        text-decoration: none;
+        transition: transform 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #sts-body-stack .btn:hover {
+        transform: translateY(-2px);
+      }
+      #sts-body-stack .btn-primary {
+        background: linear-gradient(135deg, #36d6ff 0%, #7c5cff 100%);
+        color: #0b1220 !important;
+        border: none;
+        box-shadow: 0 4px 15px rgba(56, 182, 255, 0.3);
+      }
+      #sts-body-stack .btn-ghost {
+        background: transparent;
+        border: 1px solid rgba(11, 18, 32, 0.2);
+        color: #0b1220;
+      }
+      #sts-body-stack .btn-ghost.light-border {
+        border-color: rgba(255, 255, 255, 0.3);
+        color: #fff;
+      }
+
+      /* --- 1. RISK SECTION (Light) --- */
+      .sts-section-risk {
+        background: radial-gradient(
+            900px 520px at 18% 18%,
+            rgba(54, 214, 255, 0.15),
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            900px 520px at 82% 18%,
+            rgba(124, 92, 255, 0.12),
+            rgba(255, 255, 255, 0) 62%
+          ),
+          linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+        padding: 50px 0;
+      }
+      .sts-section-risk .card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 40px;
+        text-align: left;
+      }
+      .sts-section-risk .card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(5px);
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+        transition: transform 0.2s;
+      }
+      .sts-section-risk .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+      .sts-section-risk .icon-box {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #eef7ff, #e9e4ff);
+        color: #007bff;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 18px;
+      }
+      .sts-section-risk h3 {
+        font-size: 16px;
+        font-weight: 800;
+        margin: 0 0 5px 0;
+      }
+      .sts-section-risk p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      /* --- 2. PROCESS SECTION (Dark) --- */
+      .sts-section-process {
+        background: radial-gradient(
+            1100px 620px at 18% 18%,
+            rgba(124, 92, 255, 0.22),
+            transparent 60%
+          ),
+          radial-gradient(
+            1100px 620px at 82% 22%,
+            rgba(54, 214, 255, 0.16),
+            transparent 55%
+          ),
+          linear-gradient(180deg, #0b1220 0%, #0f1b2e 100%);
+        color: white;
+        padding: 50px 0;
+      }
+      .sts-section-process .feature-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+      .sts-section-process .inc {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .sts-section-process .title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 5px;
+      }
+      .sts-section-process .dot {
+        width: 8px;
+        height: 8px;
+        background: #36d6ff;
+        border-radius: 50%;
+      }
+      .sts-section-process .title b {
+        font-size: 14px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .sts-section-process .inc p {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.6);
+        margin: 0;
+        line-height: 1.4;
+      }
+      .sts-section-process .clarity-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .sts-section-process .clarity-inner {
+        background: #fff;
+        color: #0b1220;
+        padding: 25px;
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+      }
+      .sts-section-process .svg-bg {
+        position: absolute;
+        inset: -30px -30px auto auto;
+        width: 420px;
+        height: 420px;
+        pointer-events: none;
+        transform: rotate(8deg);
+        z-index: 0;
+      }
+      .sts-section-process .clarity-inner > *:not(.svg-bg) {
+        position: relative;
+        z-index: 1;
+      }
+      .sts-section-process .rbadge {
+        font-size: 11px;
+        font-weight: 800;
+        color: #666;
+        background: #f0f0f0;
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+      }
+      .sts-section-process .steps-list {
+        margin-top: 20px;
+        display: grid;
+        gap: 15px;
+      }
+      .sts-section-process .step {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .sts-section-process .num {
+        width: 24px;
+        height: 24px;
+        background: linear-gradient(135deg, #e0f0ff, #d0e7ff);
+        color: #007bff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+      .sts-section-process .step div b {
+        font-size: 13px;
+        display: block;
+        margin-bottom: 2px;
+      }
+      .sts-section-process .step div span {
+        font-size: 12px;
+        color: #666;
+        line-height: 1.3;
+      }
+      .sts-section-process .card-footer-note {
+        font-size: 12px;
+        color: #888;
+        font-weight: 700;
+        margin-top: 20px;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+      }
+
+      /* --- 3. FEATURES SECTION (Light) --- */
+      .sts-section-features {
+        background: radial-gradient(
+            900px 520px at 85% 20%,
+            rgba(124, 92, 255, 0.1),
+            rgba(255, 255, 255, 0) 60%
+          ),
+          radial-gradient(
+            900px 520px at 15% 18%,
+            rgba(54, 214, 255, 0.08),
+            rgba(255, 255, 255, 0) 62%
+          ),
+          linear-gradient(180deg, #ffffff 0%, #f4f6f9 100%);
+        padding: 50px 0;
+      }
+      .sts-section-features .highlight-box {
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        padding: 20px;
+        border-radius: 12px;
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+      }
+      .sts-section-features .hb-icon {
+        font-size: 24px;
+        color: #007bff;
+      }
+      .sts-section-features .list-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 16px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+      }
+      .sts-section-features .list-title {
+        font-weight: 800;
+        font-size: 18px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+      }
+      .sts-section-features .service-item {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 15px;
+        align-items: flex-start;
+      }
+      .sts-section-features .check {
+        color: #28a745;
+        margin-top: 3px;
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+      .sts-section-features .service-text b {
+        display: block;
+        font-size: 14px;
+        color: #0b1220;
+      }
+      .sts-section-features .service-text span {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.4;
+      }
+      .sts-section-features .closing-text {
+        font-size: 13px;
+        color: #007bff;
+        font-weight: 700;
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      /* --- 4. REVIEWS SECTION (Dark) --- */
+      .sts-section-reviews {
+        background: linear-gradient(180deg, #0b1220 0%, #0f1b2e 100%);
+        padding: 60px 20px;
+        color: #fff;
+      }
+      .sts-section-reviews .review-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 30px;
+      }
+      .sts-section-reviews .review-card {
+        background: rgba(255, 255, 255, 0.06);
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .sts-section-reviews .stars {
+        color: #ffc107;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      .sts-section-reviews p {
+        font-size: 14px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.8);
+        font-style: italic;
+      }
+      .sts-section-reviews .author {
+        margin-top: 15px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #38b6ff;
+      }
+
+      /* --- 5. FAQ (Light + Fixed Centering) --- */
+      .sts-faq-section {
+        padding: 50px 20px 80px 20px;
+        background: #ffffff;
+      }
+      .sts-faq-section .header-area {
+        text-align: center;
+        margin: 0 auto 50px auto;
+        max-width: 720px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .sts-faq-section .header-area .subhead {
+        margin: 0 auto 30px auto;
+      }
+      .sts-faq-section .acc {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .sts-faq-section .item {
+        background: #ffffff;
+        border: 1px solid rgba(11, 18, 32, 0.08);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        transition: all 0.3s ease;
+      }
+      .sts-faq-section .item:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        transform: translateY(-2px);
+        border-color: rgba(56, 182, 255, 0.3);
+      }
+      .sts-faq-section .q {
+        width: 100%;
+        padding: 24px 28px;
+        background: none;
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        text-align: left;
+      }
+      .sts-faq-section .q-content {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .sts-faq-section .icon-box {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, #f0f7ff 0%, #e1efff 100%);
+        border: 1px solid #d0e6ff;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00739c;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .sts-faq-section .q-title {
+        font-weight: 800;
+        font-size: 17px;
+        color: #0b1220;
+        line-height: 1.3;
+      }
+      .sts-faq-section .chev {
+        color: #cbd5e0;
+        font-size: 14px;
+        transition: transform 0.3s ease;
+      }
+      .sts-faq-section .a {
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        opacity: 0.5;
+      }
+      .sts-faq-section .item[data-open="1"] .a {
+        max-height: 500px;
+        opacity: 1;
+        padding-bottom: 28px;
+      }
+      .sts-faq-section .item[data-open="1"] .chev {
+        transform: rotate(180deg);
+        color: #38b6ff;
+      }
+      .sts-faq-section .a p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #4a5a6a;
+        margin: 0;
+        padding-left: 90px;
+        padding-right: 40px;
+      }
+
+      /* --- 6. FINAL CTA & FOOTER --- */
+      .sts-combined-footer {
+        background-color: #1a1a1a;
+        color: #ffffff;
+      }
+      .final-cta-section {
+        padding: 80px 20px 60px 20px;
+        text-align: center;
+      }
+      .final-cta-container {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+      .final-cta-section h2 {
+        font-size: clamp(32px, 5vw, 40px);
+        margin: 0 0 20px 0;
+        font-weight: 800;
+        color: #ffffff !important;
+      }
+      .final-cta-section p {
+        font-size: 18px;
+        color: #cccccc;
+        margin: 0 auto 50px auto;
+        line-height: 1.6;
+        max-width: 700px;
+      }
+      .cta-button-group {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 60px;
+      }
+      .main-phone-btn {
+        background: #007bff;
+        color: #fff !important;
+        padding: 18px 35px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 20px;
+        transition: transform 0.2s, background 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+      }
+      .scroll-form-btn {
+        background: transparent;
+        color: #fff !important;
+        padding: 18px 35px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 20px;
+        border: 2px solid #ffffff;
+        transition: background 0.3s, color 0.3s;
+      }
+      .main-phone-btn:hover {
+        transform: translateY(-2px);
+        background: #0069d9;
+      }
+      .scroll-form-btn:hover {
+        background: #ffffff;
+        color: #1a1a1a !important;
+      }
+
+      .sts-footer-section {
+        padding: 40px 20px 40px 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 60px;
+        text-align: left;
+      }
+      .footer-col h4 {
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 20px 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .footer-logo img {
+        height: 36px;
+        width: auto;
+        filter: brightness(0) invert(1);
+      }
+      .footer-logo span {
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.5px;
+      }
+      .footer-desc {
+        color: #a0a0a0;
+        font-size: 15px;
+        line-height: 1.6;
+        max-width: 300px;
+      }
+      .icon-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .icon-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        color: #cccccc;
+        line-height: 1.5;
+      }
+      .icon-list i {
+        color: #007bff;
+        font-size: 16px;
+        margin-top: 4px;
+      }
+      .icon-list a {
+        color: #cccccc;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .icon-list a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+      }
+      .emergency-note {
+        font-size: 13px;
+        color: #6c757d;
+        margin-top: 10px;
+        font-style: italic;
+      }
+      .footer-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background-color: #28a745;
+        color: #ffffff !important;
+        text-decoration: none;
+        padding: 14px 24px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 15px;
+        transition: transform 0.2s, background 0.2s;
+        width: 100%;
+        text-align: center;
+      }
+      .footer-cta-btn:hover {
+        background-color: #218838;
+        transform: translateY(-2px);
+      }
+      .footer-copyright {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 30px;
+        text-align: center;
+        color: #666;
+        font-size: 14px;
+      }
+
+      /* --- MOBILE --- */
+      @media (max-width: 900px) {
+        #sts-body-stack .grid-2col {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .sts-section-risk .card-grid,
+        .sts-section-process .feature-list,
+        .sts-section-reviews .review-grid {
+          grid-template-columns: 1fr;
+        }
+        #sts-body-stack .btn {
+          width: 100%;
+        }
+        .sts-section-process .svg-bg {
+          width: 300px;
+          height: 300px;
+          inset: -20px -20px auto auto;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .footer-col,
+        .final-cta-section {
+          text-align: center;
+        }
+        .footer-logo,
+        .icon-list li {
+          justify-content: center;
+        }
+        .footer-desc {
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="sts-body-stack">
+      <section class="sts-section-risk">
+        <div class="wrap">
+          <div class="container center-text">
+            <div class="eyebrow">Managed IT Support</div>
+            <h2 class="h2">IT Issues Hurting Your Business?</h2>
+            <p class="subhead">
+              If even one part of your IT system isn't working properly, operations slow down.
+              Stop fixing printers and start focusing on your business. We handle the tech so you
+              don't have to.
+            </p>
+
+            <div class="cta-row center-row">
+              <a class="btn btn-primary" href="tel:9134400672">Call 913.440.0672</a>
+              <a class="btn btn-ghost" href="#consult">Free Consult (Form)</a>
+            </div>
+
+            <div class="card-grid">
+              <div class="card">
+                <div class="icon-box"><i class="fa-solid fa-clock"></i></div>
+                <div>
+                  <h3>Wasted Time</h3>
+                  <p>
+                    Every minute you spend fixing email issues or resetting passwords is a minute
+                    stolen from growing your business.
+                  </p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="icon-box"><i class="fa-solid fa-gauge-high"></i></div>
+                <div>
+                  <h3>Operational Drag</h3>
+                  <p>
+                    Slow computers and network dropouts don't just annoy employees - they kill
+                    momentum and revenue.
+                  </p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="icon-box"><i class="fa-solid fa-face-frown"></i></div>
+                <div>
+                  <h3>Frustration & Stress</h3>
+                  <p>
+                    Solving IT problems is frustrating. We provide the friendly, expert support your
+                    team needs to stay happy.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="center-text mt-small">
+              <a class="btn btn-primary" href="#consult">Stop The IT Headaches</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sts-section-process">
+        <div class="wrap">
+          <div class="container grid-2col">
+            <div>
+              <div class="eyebrow dark-mode">
+                <i class="fa-solid fa-check"></i> SIMPLIFIED IT MANAGEMENT
+              </div>
+              <h2 class="h2 text-white">With Strategy, Managing Your IT Systems is Simple</h2>
+              <p class="subhead text-white-70">
+                We understand how important reliable systems are for SMBs. We monitor your systems
+                to proactively prevent problems before they hurt your business.
+              </p>
+
+              <div class="feature-list">
+                <div class="inc">
+                  <div class="title"><span class="dot"></span><b>Friendly Experts</b></div>
+                  <p>Real humans, right here in Kansas City, ready to help.</p>
+                </div>
+                <div class="inc">
+                  <div class="title"><span class="dot"></span><b>Proactive Prevention</b></div>
+                  <p>We fix inefficiencies before they become emergencies.</p>
+                </div>
+                <div class="inc">
+                  <div class="title"><span class="dot"></span><b>No Geek-Speak</b></div>
+                  <p>We explain things in plain English, not technical jargon.</p>
+                </div>
+                <div class="inc">
+                  <div class="title"><span class="dot"></span><b>Fast Response</b></div>
+                  <p>When you call, we answer. No endless hold times.</p>
+                </div>
+              </div>
+
+              <div class="cta-row">
+                <a class="btn btn-primary" href="tel:9134400672">Call 913.440.0672</a>
+                <a class="btn btn-ghost light-border" href="#consult">Get Started</a>
+              </div>
+            </div>
+
+            <div class="right-col">
+              <div class="clarity-card">
+                <div class="clarity-inner">
+                  <svg class="svg-bg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+                    <g opacity="0.9">
+                      <path
+                        d="M40 80H360M40 140H360M40 200H360M40 260H360M40 320H360"
+                        stroke="#0b1220"
+                        stroke-opacity="0.15"
+                        stroke-width="1"
+                      ></path>
+                      <path
+                        d="M80 40V360M140 40V360M200 40V360M260 40V360M320 40V360"
+                        stroke="#0b1220"
+                        stroke-opacity="0.15"
+                        stroke-width="1"
+                      ></path>
+                    </g>
+                    <path
+                      d="M200 58l112 54v84c0 86-60 160-112 176-52-16-112-90-112-176v-84l112-54z"
+                      stroke="#007bff"
+                      stroke-opacity="0.2"
+                      stroke-width="8"
+                      fill="none"
+                    ></path>
+                    <path
+                      d="M160 200l28 28 54-62"
+                      stroke="#007bff"
+                      stroke-opacity="0.3"
+                      stroke-width="8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+
+                  <div class="rbadge"><i class="fa-solid fa-rocket"></i> THE PROCESS</div>
+                  <h3>Hassle-free Onboarding</h3>
+                  <p>Our setup process gets you the managed IT services you need in under 30 days.</p>
+
+                  <div class="steps-list">
+                    <div class="step">
+                      <div class="num">1</div>
+                      <div>
+                        <b>Book Your Consultation</b>
+                        <span>We talk about your biggest IT concerns.</span>
+                      </div>
+                    </div>
+                    <div class="step">
+                      <div class="num">2</div>
+                      <div>
+                        <b>Quick Onboarding</b>
+                        <span>We map your network and secure your endpoints.</span>
+                      </div>
+                    </div>
+                    <div class="step">
+                      <div class="num">3</div>
+                      <div>
+                        <b>Never Worry Again</b>
+                        <span>We keep your IT working so you can focus on growth.</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="card-footer-note">Simple transition. No downtime.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sts-section-features">
+        <div class="wrap">
+          <div class="container grid-2col">
+            <div class="left-col">
+              <div class="eyebrow">Comprehensive Coverage</div>
+              <h2 class="h2">IT Helpdesk Services that Improve Your Efficiency</h2>
+              <p class="subhead">
+                We don't just fix broken computers; we manage your entire digital environment. From
+                user access to vendor relationships, we handle it all.
+              </p>
+
+              <div class="highlight-box">
+                <div class="hb-icon"><i class="fa-regular fa-life-ring"></i></div>
+                <div class="hb-content">
+                  <b>Unlimited Remote Support</b>
+                  <p>
+                    Our experts handle your Microsoft 365, workstations, business applications, and
+                    peripherals remotely. No hourly billing, just problems solved.
+                  </p>
+                </div>
+              </div>
+
+              <div class="cta-row">
+                <a href="tel:9134400672" class="btn btn-primary">Book My IT Consultation</a>
+                <a href="#consult" class="btn btn-ghost">Use Online Form</a>
+              </div>
+            </div>
+
+            <div class="right-col">
+              <div class="list-card">
+                <div class="list-title">What else is included?</div>
+                <ul class="service-list">
+                  <li class="service-item">
+                    <i class="fa-brands fa-windows check"></i>
+                    <div class="service-text">
+                      <b>Microsoft 365 Administration</b>
+                      <span>We pick, procure, assign, and manage licenses for you.</span>
+                    </div>
+                  </li>
+                  <li class="service-item">
+                    <i class="fa-solid fa-shield-halved check"></i>
+                    <div class="service-text">
+                      <b>Managed Microsoft 365 MFA</b>
+                      <span>Expertly monitored multi-factor authentication for security.</span>
+                    </div>
+                  </li>
+                  <li class="service-item">
+                    <i class="fa-solid fa-desktop check"></i>
+                    <div class="service-text">
+                      <b>24/7 Workstation Monitoring</b>
+                      <span>Software that alerts us to issues before they stop you.</span>
+                    </div>
+                  </li>
+                  <li class="service-item">
+                    <i class="fa-solid fa-wrench check"></i>
+                    <div class="service-text">
+                      <b>Remote Maintenance</b>
+                      <span>We ensure you never miss a critical update or patch.</span>
+                    </div>
+                  </li>
+                  <li class="service-item">
+                    <i class="fa-solid fa-handshake check"></i>
+                    <div class="service-text">
+                      <b>Vendor Management</b>
+                      <span>We coordinate with your internet &amp; software vendors.</span>
+                    </div>
+                  </li>
+                </ul>
+                <div class="closing-text">Strategy makes IT happen.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sts-section-reviews">
+        <div class="wrap">
+          <div class="container center-text">
+            <div class="eyebrow dark-mode">Client Success</div>
+            <h2 class="h2 text-white">Glowing Reviews from Kansas City SMBs</h2>
+
+            <div class="review-grid">
+              <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                  "Thank you so much for your help in this matter. We appreciate the time and
+                  energy you took to get this done!!!"
+                </p>
+                <div class="author">- Savannah</div>
+              </div>
+              <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                  "Ryan always gives the word 'Perfect' new meaning... he always addresses our
+                  needs and insures all was resolved."
+                </p>
+                <div class="author">- Mike</div>
+              </div>
+              <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                  "Solved my problem in just a few minutes! Thanks! Everything was handled quickly
+                  and with email adjustments made."
+                </p>
+                <div class="author">- Chief Ross</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sts-faq-section">
+        <div class="container">
+          <div class="header-area">
+            <span class="eyebrow">Common Questions</span>
+            <h2>Partnering with Strategy</h2>
+            <p class="subhead">
+              We know switching IT providers is a big decision. Here is what you need to know about
+              how we work.
+            </p>
+          </div>
+
+          <div class="acc">
+            <div class="item" data-open="1">
+              <button class="q" type="button">
+                <div class="q-content">
+                  <div class="icon-box"><i class="fa-solid fa-users"></i></div>
+                  <div class="q-title">Who is the right fit for Strategy?</div>
+                </div>
+                <i class="fa-solid fa-chevron-down chev"></i>
+              </button>
+              <div class="a">
+                <p>
+                  We specialize in supporting small to mid-size businesses (SMBs) with 10+ devices.
+                  We act as a friendly, professional partner for teams that need reliable protection
+                  without the enterprise complexity.
+                </p>
+              </div>
+            </div>
+            <div class="item" data-open="0">
+              <button class="q" type="button">
+                <div class="q-content">
+                  <div class="icon-box"><i class="fa-solid fa-headset"></i></div>
+                  <div class="q-title">What does "Unlimited Remote Support" actually cover?</div>
+                </div>
+                <i class="fa-solid fa-chevron-down chev"></i>
+              </button>
+              <div class="a">
+                <p>
+                  It means no hourly billing for remote help. Our team handles your Microsoft 365
+                  administration, workstations, and business applications remotely so you can focus
+                  on growth, not IT costs.
+                </p>
+              </div>
+            </div>
+            <div class="item" data-open="0">
+              <button class="q" type="button">
+                <div class="q-content">
+                  <div class="icon-box"><i class="fa-solid fa-rocket"></i></div>
+                  <div class="q-title">How fast can we get onboarded?</div>
+                </div>
+                <i class="fa-solid fa-chevron-down chev"></i>
+              </button>
+              <div class="a">
+                <p>
+                  We pride ourselves on a hassle-free setup. Most new clients experience our "Quick
+                  Onboarding" process and have their managed IT services fully live in under 30
+                  days.
+                </p>
+              </div>
+            </div>
+            <div class="item" data-open="0">
+              <button class="q" type="button">
+                <div class="q-content">
+                  <div class="icon-box"><i class="fa-solid fa-handshake"></i></div>
+                  <div class="q-title">Do you handle our other technology vendors?</div>
+                </div>
+                <i class="fa-solid fa-chevron-down chev"></i>
+              </button>
+              <div class="a">
+                <p>
+                  Yes. Vendor Management is included. We coordinate with your internet, software,
+                  and hardware vendors directly to get you the solutions you need, so you don't have
+                  to sit on hold.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="sts-combined-footer">
+        <div class="final-cta-section">
+          <div class="final-cta-container">
+            <h2>Ready to Solve Your IT Headaches?</h2>
+            <p>
+              If you have 10 or more devices, our team is ready to provide a comprehensive support
+              plan. No strings attached - just expert strategy.
+            </p>
+            <div class="cta-button-group">
+              <a href="tel:9134400672" class="main-phone-btn"
+                ><i class="fa-solid fa-phone"></i> Call 913.440.0672</a
+              >
+              <a href="#consult" class="scroll-form-btn">Book My Consultation</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sts-footer-section">
+          <div class="footer-container">
+            <div class="footer-grid">
+              <div class="footer-col brand-col">
+                <div class="footer-logo">
+                  <img
+                    src="https://storage.googleapis.com/msgsndr/CI203kQNw1hLPl5aDkjA/media/6980ca4b1fd82725b6b9f29f.png"
+                    alt="Strategy Tech Services"
+                  >
+                  <span>Strategy Tech Services</span>
+                </div>
+                <p class="footer-desc">
+                  Managed IT Help Desk services for growing businesses. Fast, reliable support when
+                  you need it.
+                </p>
+              </div>
+              <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="icon-list">
+                  <li>
+                    <i class="fa-solid fa-phone"></i><a href="tel:9134400672">913.440.0672</a>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-envelope"></i
+                    ><a href="mailto:support@strategytechservices.com"
+                      >support@strategytechservices.com</a
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4>Business Hours</h4>
+                <ul class="icon-list">
+                  <li>
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                      <strong>Monday - Friday</strong><br>
+                      8:00 AM - 6:00 PM CST
+                    </div>
+                  </li>
+                </ul>
+                <div class="emergency-note">24/7 emergency support available</div>
+              </div>
+              <div class="footer-col cta-col">
+                <h4>Need Help Now?</h4>
+                <a href="tel:9134400672" class="footer-cta-btn"
+                  ><i class="fa-solid fa-phone"></i> Call for Support</a
+                >
+              </div>
+            </div>
+            <div class="footer-copyright">
+              <p>(c) 2026 Strategy Tech Services. All rights reserved.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const root = document.getElementById("sts-body-stack");
+        if (!root) return;
+        const items = root.querySelectorAll(".item");
+        items.forEach((item) => {
+          item.querySelector(".q").addEventListener("click", () => {
+            const isOpen = item.getAttribute("data-open") === "1";
+            items.forEach((i) => i.setAttribute("data-open", "0"));
+            if (!isOpen) item.setAttribute("data-open", "1");
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
