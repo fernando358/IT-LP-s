@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strategy Tech Services | Managed IT Help Desk</title>
+    <meta
+      name="description"
+      content="Managed IT Help Desk services for growing businesses. Fast, reliable support when you need it."
+    />
+    <link
+      rel="icon"
+      href="https://storage.googleapis.com/msgsndr/CI203kQNw1hLPl5aDkjA/media/6980ca4b1fd82725b6b9f29f.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://storage.googleapis.com/msgsndr/CI203kQNw1hLPl5aDkjA/media/6980ca4b1fd82725b6b9f29f.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- CSS VARIABLES & THEME --- */
+      :root {
+        --sts-navy: #0f172a; /* Headings */
+        --sts-blue: #1e40af; /* Primary Brand Blue */
+        --sts-green: #10b981; /* Accents / Success */
+        --sts-red: #ef4444; /* Error / Bad */
+        --sts-text: #334155; /* Body Text */
+        --sts-bg-light: #f8fafc; /* Light Gray Background */
+        --sts-white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--sts-bg-light);
+      }
+
+      /* --- GLOBAL UTILITIES --- */
+      .sts-wrapper {
+        font-family: "Inter", sans-serif;
+        color: var(--sts-text);
+        overflow-x: hidden; /* Prevent horizontal scroll from full-bleed hack */
+        line-height: 1.6;
+      }
+
+      /* FORCE FULL BLEED UTILITY */
+      .sts-full-section {
+        width: 100vw;
+        position: relative;
+        left: 50%;
+        right: 50%;
+        margin-left: -50vw;
+        margin-right: -50vw;
+        padding: 80px 20px;
+      }
+
+      .sts-container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* BACKGROUNDS */
+      .bg-white {
+        background-color: var(--sts-white);
+      }
+      .bg-gray {
+        background-color: var(--sts-bg-light);
+      }
+      .bg-blue {
+        background-color: var(--sts-blue);
+        color: white;
+      }
+
+      /* TYPOGRAPHY */
+      .sts-headline {
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--sts-navy);
+        margin: 0 0 15px 0;
+        line-height: 1.2;
+        text-align: center;
+      }
+      .bg-blue .sts-headline {
+        color: white;
+      }
+
+      .sts-subhead {
+        font-size: 18px;
+        color: var(--sts-text);
+        max-width: 700px;
+        margin: 0 auto 50px auto;
+        text-align: center;
+      }
+      .bg-blue .sts-subhead {
+        color: #e2e8f0;
+      }
+
+      .sts-label {
+        color: var(--sts-green);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-align: center;
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      /* --- SECTION 1: COMPARISON --- */
+      .sts-comparison-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+      }
+      .sts-compare-card {
+        flex: 1;
+        min-width: 300px;
+        background: var(--sts-white);
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border-left: 5px solid transparent;
+      }
+      .sts-card-bad {
+        border-left-color: var(--sts-red);
+      }
+      .sts-card-good {
+        border-left-color: var(--sts-green);
+      }
+
+      .sts-card-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--sts-navy);
+      }
+      .sts-compare-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .sts-compare-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 15px;
+        font-size: 16px;
+      }
+      .icon-bad {
+        color: var(--sts-red);
+        font-weight: bold;
+      }
+      .icon-good {
+        color: var(--sts-green);
+        font-weight: bold;
+      }
+
+      /* --- SECTION 2: SERVICES GRID --- */
+      .sts-services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+      }
+      .sts-service-item {
+        background: var(--sts-white);
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e2e8f0;
+        transition: transform 0.2s;
+      }
+      .sts-service-item:hover {
+        transform: translateY(-5px);
+      }
+      .sts-service-icon {
+        width: 52px;
+        height: 52px;
+        background: #eff6ff;
+        color: var(--sts-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-bottom: 20px;
+      }
+      .sts-service-icon svg {
+        width: 26px;
+        height: 26px;
+        stroke: currentColor;
+      }
+      .sts-service-title {
+        font-weight: 700;
+        color: var(--sts-navy);
+        margin-bottom: 8px;
+        display: block;
+      }
+      .sts-service-desc {
+        color: #475569;
+        font-size: 15px;
+      }
+
+      /* --- SECTION 3: HOW IT WORKS --- */
+      .sts-steps-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        text-align: center;
+      }
+      .sts-step-item {
+        flex: 1;
+        min-width: 240px;
+        position: relative;
+      }
+      .sts-step-icon-wrapper {
+        position: relative;
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 20px auto;
+        background: var(--sts-white);
+        border: 2px solid #e2e8f0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--sts-navy);
+      }
+      .sts-step-icon-wrapper svg {
+        width: 34px;
+        height: 34px;
+        stroke: currentColor;
+      }
+      .sts-step-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        width: 28px;
+        height: 28px;
+        background: var(--sts-green);
+        color: white;
+        border-radius: 50%;
+        font-size: 14px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid white;
+      }
+
+      /* --- SECTION 4: TESTIMONIALS --- */
+      .sts-testimonial-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+      }
+      .sts-testimonial-card {
+        flex: 1;
+        min-width: 280px;
+        background: var(--sts-white);
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+      .sts-stars {
+        color: var(--sts-green);
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+      .sts-quote {
+        font-style: italic;
+        color: #475569;
+        margin-bottom: 20px;
+        display: block;
+      }
+      .sts-author {
+        font-weight: 700;
+        color: var(--sts-navy);
+        display: block;
+      }
+      .sts-role {
+        font-size: 13px;
+        color: #94a3b8;
+      }
+
+      /* --- SECTION 5: FAQ --- */
+      .sts-faq-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      details.sts-faq-item {
+        background: var(--sts-white);
+        margin-bottom: 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      summary.sts-faq-question {
+        padding: 20px;
+        font-weight: 600;
+        color: var(--sts-navy);
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      summary.sts-faq-question::-webkit-details-marker {
+        display: none;
+      }
+      summary.sts-faq-question:after {
+        content: "+";
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--sts-blue);
+      }
+      details[open] summary.sts-faq-question:after {
+        content: "-";
+      }
+      .sts-faq-answer {
+        padding: 0 20px 20px 20px;
+        color: #475569;
+        font-size: 15px;
+        border-top: 1px solid #f1f5f9;
+        margin-top: 10px;
+        padding-top: 15px;
+      }
+
+      /* --- SECTION 6: CTA BANNER --- */
+      .sts-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--sts-green);
+        color: white;
+        padding: 15px 40px;
+        border-radius: 6px;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 18px;
+        margin-top: 20px;
+        transition: background 0.2s;
+      }
+      .sts-cta-btn:hover {
+        background: #059669;
+      }
+
+      /* --- FOOTER --- */
+      .sts-footer {
+        background: var(--sts-navy);
+        color: #cbd5e1;
+        padding: 60px 20px 30px;
+      }
+      .sts-footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        align-items: start;
+      }
+      .sts-footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 18px;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 14px;
+      }
+      .sts-footer-logo img {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        padding: 6px;
+        background: #1e293b;
+        object-fit: contain;
+      }
+      .sts-footer-title {
+        color: white;
+        font-size: 16px;
+        margin: 0 0 12px 0;
+      }
+      .sts-footer-text {
+        margin: 0;
+        color: #94a3b8;
+      }
+      .sts-footer-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+      .sts-footer-item {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        color: #cbd5e1;
+      }
+      .sts-footer-item svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .sts-footer a {
+        color: #e2e8f0;
+        text-decoration: none;
+      }
+      .sts-footer a:hover {
+        color: white;
+      }
+      .sts-footer-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--sts-green);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 999px;
+        font-weight: 700;
+        text-decoration: none;
+        margin-top: 6px;
+        transition: background 0.2s;
+      }
+      .sts-footer-btn:hover {
+        background: #059669;
+      }
+      .sts-footer-bottom {
+        border-top: 1px solid #1f2937;
+        margin-top: 30px;
+        padding-top: 20px;
+        text-align: center;
+        font-size: 14px;
+        color: #94a3b8;
+      }
+
+      /* Mobile Adjustments */
+      @media (max-width: 768px) {
+        .sts-headline {
+          font-size: 28px;
+        }
+        .sts-full-section {
+          padding: 60px 15px;
+        }
+        .sts-footer {
+          padding: 50px 15px 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sts-wrapper">
+      <div class="sts-full-section bg-white">
+        <div class="sts-container">
+          <h2 class="sts-headline">
+            Stop Fighting IT Fires. Start Growing Your Business.
+          </h2>
+          <p class="sts-subhead">
+            We understand the frustration of unreliable tech support. Here's how
+            we change that.
+          </p>
+
+          <div class="sts-comparison-wrapper">
+            <div class="sts-compare-card sts-card-bad">
+              <div class="sts-card-title">
+                <span class="icon-bad">X</span> Without a Help Desk Partner
+              </div>
+              <ul class="sts-compare-list">
+                <li><span class="icon-bad">X</span> IT issues slow down your team</li>
+                <li><span class="icon-bad">X</span> Employees waiting on support</li>
+                <li>
+                  <span class="icon-bad">X</span> Unclear responsibility for tech
+                  issues
+                </li>
+                <li>
+                  <span class="icon-bad">X</span> No visibility into recurring
+                  problems
+                </li>
+              </ul>
+            </div>
+            <div class="sts-compare-card sts-card-good">
+              <div class="sts-card-title">
+                <span class="icon-good">✔</span> With Strategy Tech Services
+              </div>
+              <ul class="sts-compare-list">
+                <li>
+                  <span class="icon-good">✔</span> Fast access to real IT
+                  professionals
+                </li>
+                <li>
+                  <span class="icon-good">✔</span> Fewer interruptions to
+                  workdays
+                </li>
+                <li><span class="icon-good">✔</span> Clear support process</li>
+                <li>
+                  <span class="icon-good">✔</span> Technology that works quietly in
+                  the background
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sts-full-section bg-gray">
+        <div class="sts-container">
+          <span class="sts-label">WHAT'S INCLUDED</span>
+          <h2 class="sts-headline">Managed IT Help Desk Services</h2>
+          <p class="sts-subhead">
+            Everything your team needs for reliable, responsive IT support — all
+            in one place.
+          </p>
+
+          <div class="sts-services-grid">
+            <div class="sts-service-item">
+              <div class="sts-service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                  <path
+                    d="M4 12a8 8 0 0 1 16 0M3 12v6a2 2 0 0 0 2 2h2v-8H5a2 2 0 0 0-2 2zM21 12v6a2 2 0 0 1-2 2h-2v-8h2a2 2 0 0 1 2 2zM12 19v2M9 21h6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sts-service-title">Remote IT Support</span>
+              <div class="sts-service-desc">
+                Quick resolution for day-to-day tech issues without the wait.
+              </div>
+            </div>
+            <div class="sts-service-item">
+              <div class="sts-service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                  <path
+                    d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sts-service-title">Help Desk Ticketing</span>
+              <div class="sts-service-desc">
+                Organized issue tracking so nothing falls through the cracks.
+              </div>
+            </div>
+            <div class="sts-service-item">
+              <div class="sts-service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                  <circle cx="9" cy="8" r="3" stroke-linecap="round" />
+                  <path
+                    d="M3.5 20a5.5 5.5 0 0 1 11 0M17 8v6M14 11h6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sts-service-title">User Onboarding & Offboarding</span>
+              <div class="sts-service-desc">
+                Smooth transitions for new hires and departing employees.
+              </div>
+            </div>
+            <div class="sts-service-item">
+              <div class="sts-service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                  <path
+                    d="M21 2.5a6.5 6.5 0 0 1-8.8 8.8l-6.9 6.9a2 2 0 0 1-2.8-2.8l6.9-6.9A6.5 6.5 0 0 1 21 2.5z"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sts-service-title">Software & Device Troubleshooting</span>
+              <div class="sts-service-desc">
+                Expert diagnosis and fixes for hardware and software problems.
+              </div>
+            </div>
+            <div class="sts-service-item">
+              <div class="sts-service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                  <circle cx="8" cy="8" r="3" stroke-linecap="round" />
+                  <path
+                    d="M2 20a6 6 0 0 1 12 0"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="17" cy="9" r="2.5" stroke-linecap="round" />
+                  <path
+                    d="M14.5 20a4.5 4.5 0 0 1 9 0"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sts-service-title">Vendor Coordination</span>
+              <div class="sts-service-desc">
+                We handle the back-and-forth with your technology vendors.
+              </div>
+            </div>
+            <div class="sts-service-item">
+              <div class="sts-service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                  <path
+                    d="M9 6V5a3 3 0 0 1 6 0v1M6 16h12l-1-1.5V10a5 5 0 0 0-10 0v4.5L6 16z"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9.5 19.5a2.5 2.5 0 0 0 5 0"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sts-service-title">Proactive Monitoring & Alerts</span>
+              <div class="sts-service-desc">
+                Catch and resolve issues before they impact your team.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sts-full-section bg-white">
+        <div class="sts-container">
+          <span class="sts-label">SIMPLE PROCESS</span>
+          <h2 class="sts-headline">How It Works</h2>
+          <p class="sts-subhead">
+            Getting started with professional IT support is easy.
+          </p>
+
+          <div class="sts-steps-grid">
+            <div class="sts-step-item">
+              <div class="sts-step-icon-wrapper" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                  <rect
+                    x="3"
+                    y="5"
+                    width="18"
+                    height="16"
+                    rx="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M7 3v4M17 3v4M3 9h18" stroke-linecap="round" />
+                </svg>
+                <div class="sts-step-badge">1</div>
+              </div>
+              <span class="sts-service-title">
+                Schedule a Free Tech Consultation
+              </span>
+              <p>Book a quick call to discuss your IT challenges.</p>
+            </div>
+            <div class="sts-step-item">
+              <div class="sts-step-icon-wrapper" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                  <circle cx="11" cy="11" r="6" stroke-linecap="round" />
+                  <path d="M20 20l-4-4" stroke-linecap="round" />
+                </svg>
+                <div class="sts-step-badge">2</div>
+              </div>
+              <span class="sts-service-title">We Assess Your Environment</span>
+              <p>We review your current setup and support needs.</p>
+            </div>
+            <div class="sts-step-item">
+              <div class="sts-step-icon-wrapper" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                  <path
+                    d="M4 12a8 8 0 0 1 16 0M3 12v6a2 2 0 0 0 2 2h2v-8H5a2 2 0 0 0-2 2zM21 12v6a2 2 0 0 1-2 2h-2v-8h2a2 2 0 0 1 2 2zM12 19v2M9 21h6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <div class="sts-step-badge">3</div>
+              </div>
+              <span class="sts-service-title">Get Reliable, Ongoing Support</span>
+              <p>Your team gets fast access to IT professionals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sts-full-section bg-gray">
+        <div class="sts-container">
+          <span class="sts-label">CLIENT SUCCESS</span>
+          <h2 class="sts-headline">Trusted by Growing Businesses</h2>
+          <p class="sts-subhead">
+            See why business owners choose Strategy Tech Services for their IT
+            help desk needs.
+          </p>
+
+          <div class="sts-testimonial-grid">
+            <div class="sts-testimonial-card">
+              <div class="sts-stars">★★★★★</div>
+              <span class="sts-quote">
+                "Strategy Tech Services transformed our IT support. Response times
+                went from hours to minutes, and our team is finally productive
+                again."
+              </span>
+              <span class="sts-author">Sarah Mitchell</span>
+              <span class="sts-role">Operations Manager, Midwest Manufacturing Co.</span>
+            </div>
+            <div class="sts-testimonial-card">
+              <div class="sts-stars">★★★★★</div>
+              <span class="sts-quote">
+                "We used to dread IT issues. Now they're handled so quickly we
+                barely notice. The onboarding support alone has saved us
+                countless hours."
+              </span>
+              <span class="sts-author">James Chen</span>
+              <span class="sts-role">CEO, Summit Financial Group</span>
+            </div>
+            <div class="sts-testimonial-card">
+              <div class="sts-stars">★★★★★</div>
+              <span class="sts-quote">
+                "Professional, responsive, and genuinely helpful. They understand
+                what small businesses need — reliable support without the
+                enterprise price tag."
+              </span>
+              <span class="sts-author">Maria Rodriguez</span>
+              <span class="sts-role">Office Manager, Rodriguez & Associates</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sts-full-section bg-white">
+        <div class="sts-container">
+          <span class="sts-label">COMMON QUESTIONS</span>
+          <h2 class="sts-headline">Frequently Asked Questions</h2>
+          <p class="sts-subhead">
+            Get answers to the questions we hear most from business owners like
+            you.
+          </p>
+
+          <div class="sts-faq-wrapper">
+            <details class="sts-faq-item">
+              <summary class="sts-faq-question">
+                What size businesses do you support?
+              </summary>
+              <div class="sts-faq-answer">
+                We typically support growing businesses with 5 to 100 users,
+                though we can scale up or down depending on your specific needs.
+              </div>
+            </details>
+            <details class="sts-faq-item">
+              <summary class="sts-faq-question">How fast is your response time?</summary>
+              <div class="sts-faq-answer">
+                We aim to respond to all critical tickets within 15 minutes. Our
+                help desk is staffed to ensure you aren't left waiting.
+              </div>
+            </details>
+            <details class="sts-faq-item">
+              <summary class="sts-faq-question">Do you support remote teams?</summary>
+              <div class="sts-faq-answer">
+                Yes! Our tools allow us to securely access and troubleshoot
+                devices regardless of where your employees are working.
+              </div>
+            </details>
+            <details class="sts-faq-item">
+              <summary class="sts-faq-question">Is your help desk available 24/7?</summary>
+              <div class="sts-faq-answer">
+                Our standard support hours are Monday-Friday, 8am-6pm. However,
+                we do offer 24/7 emergency support packages if your business
+                requires round-the-clock coverage.
+              </div>
+            </details>
+            <details class="sts-faq-item">
+              <summary class="sts-faq-question">
+                What happens during the free consultation?
+              </summary>
+              <div class="sts-faq-answer">
+                We'll discuss your current IT pain points, review your setup, and
+                give you a clear roadmap of how we can help—with no obligation to
+                buy.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="sts-full-section bg-blue" style="text-align: center">
+        <div class="sts-container">
+          <h2 class="sts-headline">Get Reliable IT Help — Without the Headaches</h2>
+          <p class="sts-subhead" style="color: #cbd5e1; margin-bottom: 30px">
+            Stop letting IT issues slow down your business. Talk to a specialist
+            today.
+          </p>
+
+          <a href="#consultation" class="sts-cta-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+              <path
+                d="M5.2 4.8a2 2 0 0 1 2.8-.2l2.4 2a2 2 0 0 1 .5 2.5l-1.1 2a14 14 0 0 0 4.8 4.8l2-1.1a2 2 0 0 1 2.5.5l2 2.4a2 2 0 0 1-.2 2.8l-1.6 1.6a3 3 0 0 1-3.1.8c-4.1-1.4-7.9-4.2-10.9-7.2S2.1 9.6.7 5.5a3 3 0 0 1 .8-3.1z"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Call for a Free Tech Consultation
+          </a>
+        </div>
+      </div>
+
+      <footer class="sts-full-section sts-footer">
+        <div class="sts-container">
+          <div class="sts-footer-grid">
+            <div>
+              <div class="sts-footer-logo">
+                <img
+                  src="https://storage.googleapis.com/msgsndr/CI203kQNw1hLPl5aDkjA/media/6980ca4b1fd82725b6b9f29f.png"
+                  alt="Strategy Tech Services logo"
+                />
+                Strategy Tech Services
+              </div>
+              <p class="sts-footer-text">
+                Managed IT Help Desk services for growing businesses. Fast,
+                reliable support when you need it.
+              </p>
+            </div>
+            <div>
+              <h3 class="sts-footer-title">Contact Us</h3>
+              <ul class="sts-footer-list">
+                <li class="sts-footer-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                    <path
+                      d="M5.2 4.8a2 2 0 0 1 2.8-.2l2.4 2a2 2 0 0 1 .5 2.5l-1.1 2a14 14 0 0 0 4.8 4.8l2-1.1a2 2 0 0 1 2.5.5l2 2.4a2 2 0 0 1-.2 2.8l-1.6 1.6a3 3 0 0 1-3.1.8c-4.1-1.4-7.9-4.2-10.9-7.2S2.1 9.6.7 5.5a3 3 0 0 1 .8-3.1z"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <a href="tel:1-888-555-0123">1-888-555-0123</a>
+                </li>
+                <li class="sts-footer-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                    <path
+                      d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="m22 8-10 6L2 8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <a href="mailto:support@strategytechservices.com">
+                    support@strategytechservices.com
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="sts-footer-title">Business Hours</h3>
+              <p class="sts-footer-text">
+                Monday - Friday<br />
+                8:00 AM - 6:00 PM CST
+              </p>
+              <p class="sts-footer-text" style="margin-top: 12px">
+                24/7 emergency support available
+              </p>
+            </div>
+            <div>
+              <h3 class="sts-footer-title">Need Help Now?</h3>
+              <a class="sts-footer-btn" href="tel:1-888-555-0123">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                  <path
+                    d="M5.2 4.8a2 2 0 0 1 2.8-.2l2.4 2a2 2 0 0 1 .5 2.5l-1.1 2a14 14 0 0 0 4.8 4.8l2-1.1a2 2 0 0 1 2.5.5l2 2.4a2 2 0 0 1-.2 2.8l-1.6 1.6a3 3 0 0 1-3.1.8c-4.1-1.4-7.9-4.2-10.9-7.2S2.1 9.6.7 5.5a3 3 0 0 1 .8-3.1z"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Call for Support
+              </a>
+            </div>
+          </div>
+          <div class="sts-footer-bottom">
+            © 2026 Strategy Tech Services. All rights reserved.
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
